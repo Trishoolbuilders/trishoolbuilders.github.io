@@ -1,6 +1,6 @@
 /* ============================================================
    TRISHOOL BUILDERS — Main JavaScript
-   Navigation, language switch, scroll animations, FAQ, form
+   Menu, WhatsApp button and form
    ============================================================ */
 
 (function () {
@@ -8,7 +8,6 @@
 
   // ---- Constants ----
   const WHATSAPP_URL = 'https://wa.me/9779801130903';
-  const PHONE_URL = 'tel:+9779801130903';
   const WHATSAPP_GREETING_EN = '?text=Hello%2C%20I%20am%20interested%20in%20a%20free%20consultation%20with%20Trishool%20Builders.';
   const WHATSAPP_GREETING_NE = '?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%20%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%B6%E0%A5%82%E0%A4%B2%20%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%A1%E0%A4%B0%E0%A5%8D%E0%A4%B8%E0%A4%B8%E0%A4%81%E0%A4%97%20%E0%A4%A8%E0%A4%BF%E0%A4%83%E0%A4%B6%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%95%20%E0%A4%AA%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%B6%20%E0%A4%B2%E0%A4%BF%E0%A4%A8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A8%E0%A5%8D%E0%A4%9B%E0%A5%81%E0%A5%A4';
 
@@ -20,64 +19,6 @@
   }
 
   const LANG = getLang();
-
-  // ---- Route Mapping (EN ↔ NE) ----
-  const ROUTE_MAP = {
-    '/en/': '/ne/',
-    '/en/about/': '/ne/about/',
-    '/en/services/': '/ne/services/',
-    '/en/services/construction/': '/ne/services/construction/',
-    '/en/services/design-and-planning/': '/ne/services/design-and-planning/',
-    '/en/services/renovation-and-interiors/': '/ne/services/renovation-and-interiors/',
-    '/en/services/supervision-and-project-management/': '/ne/services/supervision-and-project-management/',
-    '/en/services/repair-and-maintenance/': '/ne/services/repair-and-maintenance/',
-    '/en/projects/': '/ne/projects/',
-    '/en/projects/step-by-step-hakimchowk/': '/ne/projects/step-by-step-hakimchowk/',
-    '/en/our-approach/': '/ne/our-approach/',
-    '/en/building-from-abroad/': '/ne/building-from-abroad/',
-    '/en/contact/': '/ne/contact/',
-  };
-
-  function getAlternateLangUrl() {
-    let path = window.location.pathname;
-    // Normalize: ensure trailing slash
-    if (!path.endsWith('/')) path += '/';
-
-    if (LANG === 'en') {
-      return ROUTE_MAP[path] || '/ne/';
-    } else {
-      // Reverse lookup
-      for (const [en, ne] of Object.entries(ROUTE_MAP)) {
-        if (ne === path) return en;
-      }
-      return '/en/';
-    }
-  }
-
-  // ---- Header Scroll ----
-  function initHeader() {
-    const header = document.querySelector('.site-header');
-    if (!header) return;
-
-    let ticking = false;
-    function onScroll() {
-      if (!ticking) {
-        requestAnimationFrame(function () {
-          // turn solid before hero text (starts 104px down) can reach the 80px header
-          if (window.scrollY > 10) {
-            header.classList.add('site-header--scrolled');
-          } else {
-            header.classList.remove('site-header--scrolled');
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
 
   // ---- Mobile Navigation ----
   function initMobileNav() {
@@ -111,77 +52,11 @@
     });
   }
 
-  // ---- Language Switch ----
-  function initLangSwitch() {
-    const switches = document.querySelectorAll('.lang-switch a');
-    const altUrl = getAlternateLangUrl();
-
-    switches.forEach(function (link) {
-      const linkLang = link.getAttribute('data-lang');
-      if (linkLang === LANG) {
-        link.classList.add('active');
-        link.setAttribute('aria-current', 'true');
-      } else {
-        link.href = altUrl;
-        link.classList.remove('active');
-      }
-    });
-  }
-
-  // ---- Scroll Reveal Animations ----
-  function initReveal() {
-    // Respect reduced motion
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.reveal').forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    document.querySelectorAll('.reveal').forEach(function (el) {
-      observer.observe(el);
-    });
-  }
-
-  // ---- FAQ Accordion ----
-  function initFaq() {
-    document.querySelectorAll('.faq-question').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const item = btn.closest('.faq-item');
-        const isOpen = item.classList.contains('is-open');
-
-        // Close all others in same list
-        item.parentElement.querySelectorAll('.faq-item').forEach(function (other) {
-          other.classList.remove('is-open');
-          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-        });
-
-        if (!isOpen) {
-          item.classList.add('is-open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-  }
-
   // ---- Contact Form ----
   function initForm() {
     const form = document.getElementById('consultation-form');
     if (!form) return;
 
-    const successEl = form.querySelector('.form-success');
     const pendingEl = form.querySelector('.form-pending');
 
     // Simple spam check — honeypot
@@ -223,12 +98,13 @@
       if (!isValid) return;
 
       const formData = new FormData(form);
-      let message = "Hello Trishool Builders, I would like to request a free consultation.\n\n";
-      message += "Name: " + formData.get('name') + "\n";
-      message += "Phone: " + formData.get('phone') + "\n";
-      if (formData.get('location')) message += "Location: " + formData.get('location') + "\n";
-      if (formData.get('service')) message += "Service: " + formData.get('service') + "\n";
-      if (formData.get('message')) message += "Details: " + formData.get('message') + "\n";
+      const words = document.documentElement.lang === 'ne'
+        ? { hello: 'नमस्ते त्रिशूल बिल्डर्स, मलाई निःशुल्क परामर्श चाहिएको छ।', name: 'नाम', phone: 'फोन', location: 'स्थान', service: 'सेवा', message: 'विवरण' }
+        : { hello: 'Hello Trishool Builders, I would like to request a free consultation.', name: 'Name', phone: 'Phone', location: 'Location', service: 'Service', message: 'Details' };
+      let message = words.hello + "\n\n";
+      for (const field of ['name', 'phone', 'location', 'service', 'message']) {
+        if (formData.get(field)) message += words[field] + ": " + formData.get(field) + "\n";
+      }
       
       const encodedMessage = encodeURIComponent(message);
       window.open('https://wa.me/9779801130903?text=' + encodedMessage, '_blank');
@@ -240,7 +116,6 @@
           : '<strong>Your message is ready in WhatsApp.</strong><br>Press <strong>Send</strong> in WhatsApp to reach us.';
         pendingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-      if (successEl) successEl.classList.remove('is-visible');
     });
 
     // Real-time validation
@@ -271,42 +146,11 @@
     float.href = WHATSAPP_URL + greeting;
   }
 
-  // ---- Smooth scroll for anchor links ----
-  function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        const target = document.querySelector(link.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          target.focus({ preventScroll: true });
-        }
-      });
-    });
-  }
-
-  // ---- Active nav highlighting ----
-  function initActiveNav() {
-    const path = window.location.pathname;
-    document.querySelectorAll('.nav-link').forEach(function (link) {
-      const href = link.getAttribute('href');
-      if (href && path.startsWith(href) && href !== '/' + LANG + '/') {
-        link.classList.add('nav-link--active');
-      }
-    });
-  }
-
   // ---- Initialize all ----
   function init() {
-    initHeader();
     initMobileNav();
-    initLangSwitch();
-    initReveal();
-    initFaq();
     initForm();
     initWhatsAppFloat();
-    initSmoothScroll();
-    initActiveNav();
   }
 
   if (document.readyState === 'loading') {

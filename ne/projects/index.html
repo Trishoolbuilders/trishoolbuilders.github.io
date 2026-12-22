@@ -3,136 +3,173 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our परियोजनाहरू - Trishool Builders निर्माण Portfolio</title>
-  <meta name="description" content="View completed and in-progress construction projects by Trishool Builders in Kathmandu Valley and Chitwan. Real work, real results.">
+  <title>काठमाडौं र चितवनका हाम्रा परियोजना | त्रिशूल बिल्डर्स</title>
+  <meta name="description" content="त्रिशूल बिल्डर्सले डिजाइन, निर्माण वा व्यवस्थापन गरेका घरका वास्तविक फोटो: तयार घर र बन्दै गरेका भवन।">
   <link rel="canonical" href="https://trishoolbuilders.github.io/ne/projects/">
+  <link rel="alternate" hreflang="en" href="https://trishoolbuilders.github.io/en/projects/">
   <link rel="alternate" hreflang="ne" href="https://trishoolbuilders.github.io/ne/projects/">
-  <link rel="alternate" hreflang="ne" href="https://trishoolbuilders.github.io/ne/projects/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/src/css/main.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="काठमाडौं र चितवनका हाम्रा परियोजना | त्रिशूल बिल्डर्स">
+  <meta property="og:description" content="त्रिशूल बिल्डर्सले डिजाइन, निर्माण वा व्यवस्थापन गरेका घरका वास्तविक फोटो: तयार घर र बन्दै गरेका भवन।">
+  <meta property="og:url" content="https://trishoolbuilders.github.io/ne/projects/">
+  <meta property="og:image" content="https://trishoolbuilders.github.io/images/hero.jpg">
+  <link rel="icon" type="image/png" href="/images/web/favicon.png">
+  <link rel="preload" href="/src/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/css/home.css">
 </head>
-<body>
-  <header class="site-header site-header--scrolled" role="banner">
-    <div class="header-inner">
-      <a href="/ne/" class="site-logo" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
-        <img src="/images/logo.png" alt="Trishool Builders logo" class="header-logo-img">
-        <span class="header-brand-name">
-          <span class="brand-trishool">TRISHOOL</span> <span class="brand-builders">BUILDERS</span>
-        </span>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="/ne/" class="nav-link">गृहपृष्ठ</a></li>
-          <li><a href="/ne/about/" class="nav-link">हाम्रो बारेमा</a></li>
-          <li class="nav-dropdown">
-            <a href="/ne/services/" class="nav-link" aria-haspopup="true">सेवाहरू</a>
-            <div class="nav-dropdown-content" role="menu">
-              <a href="/ne/services/construction/" class="nav-dropdown-link" role="menuitem">निर्माण</a>
-              <a href="/ne/services/design-and-planning/" class="nav-dropdown-link" role="menuitem">डिजाइन र योजना</a>
-              <a href="/ne/services/renovation-and-interiors/" class="nav-dropdown-link" role="menuitem">नवीकरण र भित्री सजावट</a>
-              <a href="/ne/services/supervision-and-project-management/" class="nav-dropdown-link" role="menuitem">Supervision &amp; PM</a>
-              <a href="/ne/services/repair-and-maintenance/" class="nav-dropdown-link" role="menuitem">मर्मतसम्भार</a>
-            </div>
-          </li>
-          <li><a href="/ne/projects/" class="nav-link nav-link--active">परियोजनाहरू</a></li>
-          <li><a href="/ne/our-approach/" class="nav-link">हाम्रो दृष्टिकोण</a></li>
-          <li><a href="/ne/contact/" class="nav-link">सम्पर्क</a></li>
-        </ul>
-        <div class="lang-switch" aria-label="Language">
-          <a href="/ne/projects/" data-lang="ne" class="active">EN</a>
-          <a href="/ne/projects/" data-lang="ne">&#x0928;&#x0947;</a>
-        </div>
-        <a href="/ne/contact/" class="btn btn--primary btn--sm header-cta">निःशुल्क परामर्श लिनुहोस्</a>
-      </nav>
-      <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
-    </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-      <a href="/ne/" class="nav-link">गृहपृष्ठ</a><a href="/ne/about/" class="nav-link">हाम्रो बारेमा</a><a href="/ne/services/" class="nav-link">सेवाहरू</a>
-      <a href="/ne/projects/" class="nav-link">परियोजनाहरू</a><a href="/ne/our-approach/" class="nav-link">हाम्रो दृष्टिकोण</a><a href="/ne/contact/" class="nav-link">सम्पर्क</a>
-      <div class="mobile-nav-cta"><a href="/ne/contact/" class="btn btn--primary">निःशुल्क परामर्श लिनुहोस्</a></div>
+<body class="page">
+  <a class="skip" href="#content">मुख्य सामग्रीमा जानुहोस्</a>
+
+  <header class="site-header">
+    <a href="/ne/" class="brand" aria-label="त्रिशूल बिल्डर्स, गृहपृष्ठ">
+      <img src="/images/web/logo.webp" width="372" height="264" alt="">
+      <span>त्रिशूल बिल्डर्स</span>
+    </a>
+    <nav class="main-nav" aria-label="मुख्य">
+      <a href="/ne/services/">सेवाहरू</a>
+      <a href="/ne/projects/" aria-current="page">परियोजनाहरू</a>
+      <a href="/ne/our-approach/">हाम्रो दृष्टिकोण</a>
+      <a href="/ne/building-from-abroad/">विदेशबाट निर्माण</a>
+      <a href="/ne/about/">हाम्रो बारेमा</a>
     </nav>
+    <div class="lang-switch"><a href="/en/projects/" data-lang="en" lang="en" aria-label="English">EN</a><a href="/ne/projects/" data-lang="ne" class="active" aria-current="true" lang="ne" aria-label="नेपाली">ने</a></div>
+    <a href="https://wa.me/9779801130903" class="whatsapp-float" target="_blank" rel="noopener" aria-label="ह्वाट्सएपमा लेख्नुहोस्"><svg class="wa" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.804-6.313-2.155l-.44-.348-3.166 1.061 1.061-3.166-.348-.44A9.958 9.958 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg></a>
+    <a href="#contact" class="btn btn--mark header-cta">निःशुल्क परामर्श</a>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="मेनु" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
   </header>
-  <main id="main-content">
+  <nav class="mobile-nav" id="mobile-nav" aria-label="मेनु">
+    <a href="/ne/services/">सेवाहरू</a>
+    <a href="/ne/projects/" aria-current="page">परियोजनाहरू</a>
+    <a href="/ne/our-approach/">हाम्रो दृष्टिकोण</a>
+    <a href="/ne/building-from-abroad/">विदेशबाट निर्माण</a>
+    <a href="/ne/about/">हाम्रो बारेमा</a>
+    <a href="#contact">सम्पर्क</a>
+    <div class="lang-switch"><a href="/en/projects/" data-lang="en" lang="en">English</a><a href="/ne/projects/" data-lang="ne" class="active" aria-current="true" lang="ne">नेपाली</a></div>
+  </nav>
 
-    <section class="page-header"><div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/ne/">गृहपृष्ठ</a><span class="separator">/</span><span>परियोजनाहरू</span></nav>
-      <div class="eyebrow">हाम्रो काम</div>
-      <h1>वास्तविक परियोजनाहरू, वास्तविक परिणामहरू।</h1>
-      <p>यहाँ देखाइएका हरेक परियोजनाले हामीले डिजाइन, निर्माण वा व्यवस्थापन गरेका कामलाई प्रतिनिधित्व गर्छन्। हामी वास्तविक तस्बिरहरू देखाउँछौं, रेन्डरिङ होइन।</p>
-    </div></section>
-
-    <section class="section section--white"><div class="container">
-      <div class="projects-grid" style="grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))">
-        <a href="/ne/projects/step-by-step-hakimchowk/" class="project-card reveal">
-          <div class="project-card__image"><img src="/images/projects/exterior-01.jpg" alt="सम्पन्न residential project" width="600" height="450" loading="lazy"></div>
-          <div class="project-card__overlay"><div class="project-card__info">
-            <span class="project-card__tag">सम्पन्न</span>
-            <h3>Step by Step - Hakimchowk</h3>
-            <p>आवासीय - 2024-2025</p>
-          </div></div>
-        </a>
-
-        <div class="project-card reveal reveal-delay-1">
-          <div class="project-card__image"><img src="/images/projects/exterior-02.jpg" alt="Modern residential building" width="600" height="450" loading="lazy"></div>
-          <div class="project-card__overlay"><div class="project-card__info">
-            <span class="project-card__tag">आवासीय</span><h3>आवासीय परियोजना</h3>
-          </div></div>
+  <main id="content">
+<section class="top">
+  <div class="top__words">
+    <nav class="crumbs" aria-label="तपाईं यहाँ हुनुहुन्छ"><a href="/ne/">गृहपृष्ठ</a> / <span aria-current="page">परियोजनाहरू</span></nav>
+    <h1>वास्तविक घर, वास्तविक फोटो</h1>
+    <p>यहाँका सबै परियोजना हामीले डिजाइन, निर्माण वा व्यवस्थापन गरेका हुन्। यी साइटकै फोटो हुन्, कम्प्युटरले बनाएका होइनन्।</p>
+  </div>
+  <img src="/images/web/hero.webp" width="1920" height="1440" alt="ढुंगाको भित्ता, बगैंचा र पछाडि डाँडासहितको तयार भिल्ला" fetchpriority="high">
+</section>
+<section class="part">
+  <div class="wrap">
+        <div class="case" id="case">
+          <div>
+          <div class="case__photo">
+            <img src="/images/web/construction-foundation.webp" width="1200" height="900" loading="lazy" alt="जग्गा खनियो">
+            <img src="/images/web/construction-structure.webp" width="1200" height="900" loading="lazy" alt="जग ढलान भयो">
+            <img src="/images/web/construction-masonry.webp" width="1200" height="900" loading="lazy" alt="पिलरका डन्डी उठे">
+            <img src="/images/web/construction-frame.webp" width="1200" height="900" loading="lazy" alt="टाई बिमले जोडियो">
+            <img src="/images/web/construction-progress.webp" width="1200" height="900" loading="lazy" alt="जगमाथि गारो लाग्यो">
+            <img src="/images/web/masonry-progress.webp" width="1200" height="900" loading="lazy" alt="गारो र तला उठ्यो">
+            <img src="/images/web/exterior-01.webp" width="1200" height="900" loading="lazy" alt="तयार घर">
+          </div>
+            <div class="case__slide"><span>2024</span><input type="range" min="0" max="6" step="0.02" value="0" aria-label="जगदेखि तयार घरसम्म"><span>2025</span></div>
+            <p class="case__now" aria-hidden="true"></p>
+          </div>
+          <div class="case__side">
+            <h3>स्टेप बाइ स्टेप, हाकिमचोक</h3>
+            <p>२०२४ मा सुरु भई २०२५ मा सकिएको आवासीय घर। हाम्रै साइटका फोटोमा घर बनेको हेर्न सार्नुहोस्।</p>
+            <ol>
+              <li><button type="button" aria-pressed="true">जग्गा खनियो</button></li>
+              <li><button type="button" aria-pressed="false">जग ढलान भयो</button></li>
+              <li><button type="button" aria-pressed="false">पिलरका डन्डी उठे</button></li>
+              <li><button type="button" aria-pressed="false">टाई बिमले जोडियो</button></li>
+              <li><button type="button" aria-pressed="false">जगमाथि गारो लाग्यो</button></li>
+              <li><button type="button" aria-pressed="false">गारो र तला उठ्यो</button></li>
+              <li><button type="button" aria-pressed="false">तयार घर</button></li>
+            </ol>
+            <a href="/ne/projects/step-by-step-hakimchowk/">यो परियोजनाबारे पढ्नुहोस्</a>
+          </div>
         </div>
 
-        <div class="project-card reveal reveal-delay-2">
-          <div class="project-card__image"><img src="/images/projects/exterior-04.jpg" alt="Contemporary residence" width="600" height="450" loading="lazy"></div>
-          <div class="project-card__overlay"><div class="project-card__info">
-            <span class="project-card__tag">आवासीय</span><h3>आवासीय परियोजना</h3>
-          </div></div>
-        </div>
+  </div>
+</section>
 
-        <div class="project-card reveal">
-          <div class="project-card__image"><img src="/images/projects/exterior-03.jpg" alt="Modern home exterior" width="600" height="450" loading="lazy"></div>
-          <div class="project-card__overlay"><div class="project-card__info">
-            <span class="project-card__tag">आवासीय</span><h3>आवासीय परियोजना</h3>
-          </div></div>
+<section class="part part--mist works">
+  <div class="wrap">
+    <h2>हाम्रा थप काम</h2>
+    <fieldset class="filter" aria-label="के हेर्ने, छान्नुहोस्">
+      <label><input type="radio" name="works" value="all" checked><span>सबै</span></label>
+      <label><input type="radio" name="works" value="done"><span>तयार</span></label>
+      <label><input type="radio" name="works" value="build"><span>बन्दै गरेका</span></label>
+    </fieldset>
+    <div class="shots shots--whole">
+      <figure data-is="done"><button type="button"><img src="/images/web/exterior-04.webp" width="1200" height="1600" loading="lazy" alt="सडकबाट देखिएको इँटा र सेतो रङको चारतले घर"></button><figcaption>तयार घर, इँटा र सेतो</figcaption></figure>
+      <figure data-is="build"><button type="button"><img src="/images/web/construction-front.webp" width="768" height="1024" loading="lazy" alt="अग्ला पिलर र बाँसको मचानसहित बन्दै गरेको घर"></button><figcaption>पिलरसहितको मोहडा, बन्दै</figcaption></figure>
+      <figure data-is="done"><button type="button"><img src="/images/web/exterior-finished.webp" width="768" height="1024" loading="lazy" alt="पिलर र गोलो झ्याल भएको तयार क्रिम रङको घर"></button><figcaption>पिलरसहितको तयार घर</figcaption></figure>
+      <figure data-is="done"><button type="button"><img src="/images/web/hero.webp" width="1920" height="1440" loading="lazy" alt="बगैंचासहितको तयार भिल्ला"></button><figcaption>बगैंचासहितको तयार भिल्ला</figcaption></figure>
+      <figure data-is="build"><button type="button"><img src="/images/web/exterior-02.webp" width="1200" height="1600" loading="lazy" alt="बार्दलीसहित प्लास्टर भइसकेको, सकिन लागेको घर"></button><figcaption>प्लास्टर र झ्याल सकिएको</figcaption></figure>
+      <figure data-is="build"><button type="button"><img src="/images/web/construction-side.webp" width="768" height="1024" loading="lazy" alt="हरिया बिरुवा पछाडि प्लास्टर नगरेको इँटाको घर"></button><figcaption>गारो सकियो, प्लास्टर बाँकी</figcaption></figure>
+      <figure data-is="build"><button type="button"><img src="/images/web/finishing-detail.webp" width="1200" height="1600" loading="lazy" alt="झ्याल राख्न बाँकी तीनतले इँटा र कंक्रिटको संरचना"></button><figcaption>तीन तलाको स्ट्रक्चर र गारो</figcaption></figure>
+      <figure data-is="build"><button type="button"><img src="/images/web/exterior-03.webp" width="1200" height="1600" loading="lazy" alt="नयाँ कंक्रिट गेट पछाडि प्लास्टर गरेको घर"></button><figcaption>गेट बन्दै</figcaption></figure>
+    </div>
+  </div>
+</section>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact__info">
+          <h2>अब तपाईंको पालो</h2>
+          <p>पहिलो परामर्श निःशुल्क छ। केही विवरण पठाउनुहोस्, हामी सम्पर्क गरेर कुरा गर्छौं र साइट हेर्ने समय मिलाउँछौं।</p>
+          <address>
+            <a href="https://wa.me/9779801130903" target="_blank" rel="noopener"><svg class="wa" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.804-6.313-2.155l-.44-.348-3.166 1.061 1.061-3.166-.348-.44A9.958 9.958 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>+977 980-1130903</a>
+            <a href="tel:+9779801130903">फोन गर्नुहोस्: +977 980-1130903</a>
+            <span>काठमाडौं⁠–⁠३१, नेपाल</span>
+          </address>
         </div>
-
-        <div class="project-card reveal reveal-delay-1">
-          <div class="project-card__image"><img src="/images/projects/construction-foundation.jpg" alt="Foundation work" width="600" height="450" loading="lazy"></div>
-          <div class="project-card__overlay"><div class="project-card__info">
-            <span class="project-card__tag">निर्माणाधीन</span><h3>निर्माण प्रक्रिया</h3><p>जगको चरण</p>
-          </div></div>
-        </div>
-
-        <div class="project-card reveal reveal-delay-2">
-          <div class="project-card__image"><img src="/images/projects/construction-structure.jpg" alt="Structural framework" width="600" height="450" loading="lazy"></div>
-          <div class="project-card__overlay"><div class="project-card__info">
-            <span class="project-card__tag">निर्माणाधीन</span><h3>निर्माण प्रक्रिया</h3><p>संरचनाको चरण</p>
-          </div></div>
-        </div>
+        <form class="consultation-form" id="consultation-form" action="#" method="POST" novalidate>
+          <div class="trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="form-group"><label for="form-name">तपाईंको नाम</label><input type="text" id="form-name" name="name" required autocomplete="name"><p class="form-error">कृपया आफ्नो नाम लेख्नुहोस्।</p></div>
+          <div class="form-group"><label for="form-phone">फोन वा ह्वाट्सएप</label><input type="tel" id="form-phone" name="phone" required autocomplete="tel" placeholder="+977"><p class="form-error">सम्पर्क गर्न मिल्ने नम्बर लेख्नुहोस्।</p></div>
+          <div class="form-group"><label for="form-location">परियोजना कहाँ हो?</label><input type="text" id="form-location" name="location" placeholder="काठमाडौं, चितवन…"></div>
+          <div class="form-group"><label for="form-service">के चाहिएको छ?</label>
+            <select id="form-service" name="service">
+              <option value="">एउटा छान्नुहोस्</option>
+              <option value="साइट भ्रमण">साइट हेरिदिने</option>
+              <option value="नयाँ निर्माण">नयाँ निर्माण</option>
+              <option value="डिजाइन र योजना">डिजाइन र योजना</option>
+              <option value="नवीकरण र भित्री सजावट">नवीकरण र भित्री सजावट</option>
+              <option value="सुपरिवेक्षण">सुपरिवेक्षण</option>
+              <option value="मर्मतसम्भार">मर्मतसम्भार</option>
+              <option value="अझै निश्चित छैन">अझै निश्चित छैन</option>
+            </select></div>
+          <div class="form-group form-group--wide"><label for="form-message">थप जानकारी</label><textarea id="form-message" name="message" rows="4" placeholder="जग्गाको नाप, तला, बजेट, कहिले सुरु गर्ने"></textarea></div>
+          <div class="form-consent form-group--wide"><input type="checkbox" id="form-consent" name="consent" required><label for="form-consent">मेरो परियोजनाबारे सम्पर्क गर्न त्रिशूल बिल्डर्सले यो विवरण प्रयोग गर्न सक्छ।</label></div>
+          <div class="form-group--wide"><button type="submit" class="btn btn--navy"><svg class="wa" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.804-6.313-2.155l-.44-.348-3.166 1.061 1.061-3.166-.348-.44A9.958 9.958 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>ह्वाट्सएपमा पठाउनुहोस्</button></div>
+          <div class="form-pending form-group--wide" role="alert"></div>
+        </form>
       </div>
-
-      <div style="margin-top:var(--space-12);padding:var(--space-8);background:var(--ivory-warm);border-radius:var(--radius-lg);text-align:center" class="reveal">
-        <p style="color:var(--text-secondary);font-size:var(--text-sm)">थप परियोजना विवरण, नाम र स्थानहरू मालिकले पुष्टि गरेपछि थपिनेछ। यहाँ देखाइएका चित्रहरू वास्तविक परियोजनाका तस्बिरहरू हुन्। पोर्टफोलियो परियोजना नाम र ग्राहक विवरणहरू अनुमति लिएर मात्र प्रकाशित गरिन्छ।</p>
-      </div>
-    </div></section>
-
+    </section>
   </main>
-  <section class="cta-band"><div class="container"><div class="reveal">
-    <h2>तपाईंको परियोजना सुरु गर्न तयार हुनुहुन्छ?</h2>
-    <p>निःशुल्क प्रारम्भिक परामर्श बुक गर्नुहोस्। तपाईंको दृष्टिकोणको बारेमा बताउनुहोस् र हामी कसरी मद्दत गर्न सक्छौं भनेर व्याख्या गर्नेछौं।</p>
-    <div class="cta-band__actions">
-      <a href="/ne/contact/" class="btn btn--primary btn--lg">निःशुल्क परामर्श लिनुहोस्</a>
-      <a href="tel:+9779801130903" class="btn btn--secondary btn--lg">हामीलाई कल गर्नुहोस्</a>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <img src="/images/web/logo.webp" width="372" height="264" loading="lazy" alt="Trishool Builders">
+      <nav aria-label="सेवाहरू">
+        <a href="/ne/services/construction/">निर्माण</a>
+        <a href="/ne/services/design-and-planning/">डिजाइन र योजना</a>
+        <a href="/ne/services/renovation-and-interiors/">नवीकरण र भित्री सजावट</a>
+        <a href="/ne/services/supervision-and-project-management/">सुपरिवेक्षण</a>
+        <a href="/ne/services/repair-and-maintenance/">मर्मतसम्भार</a>
+      </nav>
+      <nav aria-label="कम्पनी">
+        <a href="/ne/about/">हाम्रो बारेमा</a>
+        <a href="/ne/projects/" aria-current="page">परियोजनाहरू</a>
+        <a href="/ne/our-approach/">हाम्रो दृष्टिकोण</a>
+        <a href="/ne/building-from-abroad/">विदेशबाट निर्माण</a>
+        <a href="/ne/contact/">सम्पर्क</a>
+      </nav>
+      <p>काठमाडौं⁠–⁠३१, नेपाल। हामी काठमाडौं उपत्यका र चितवनमा काम गर्छौं।<br>&copy; 2019–2026 Trishool Builders</p>
     </div>
-  </div></div></section>
-  <footer class="site-footer" role="contentinfo"><div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand"><img src="/images/logo.png" alt="Trishool Builders" width="160" height="53"><p>नेपालमा इन्जिनियरिङ-नेतृत्वको निर्माण, विचारशील डिजाइन र पारदर्शी परियोजना व्यवस्थापन।</p></div>
-      <div class="footer-col"><h4>सेवाहरू</h4><ul><li><a href="/ne/services/construction/">निर्माण</a></li><li><a href="/ne/services/design-and-planning/">डिजाइन र योजना</a></li><li><a href="/ne/services/renovation-and-interiors/">नवीकरण र भित्री सजावट</a></li><li><a href="/ne/services/supervision-and-project-management/">Supervision &amp; PM</a></li><li><a href="/ne/services/repair-and-maintenance/">मर्मतसम्भार</a></li></ul></div>
-      <div class="footer-col"><h4>कम्पनी</h4><ul><li><a href="/ne/about/">हाम्रो बारेमा</a></li><li><a href="/ne/projects/">परियोजनाहरू</a></li><li><a href="/ne/our-approach/">हाम्रो दृष्टिकोण</a></li><li><a href="/ne/building-from-abroad/">विदेशबाट निर्माण</a></li><li><a href="/ne/contact/">सम्पर्क</a></li></ul></div>
-      <div class="footer-col"><h4>सम्पर्क</h4><ul><li><a href="tel:+9779801130903">+977 980-1130903</a></li><li><a href="https://wa.me/9779801130903" target="_blank" rel="noopener">ह्वाट्सएप</a></li><li>Kathmandu-31, Nepal</li></ul></div>
-    </div>
-    <div class="footer-bottom"><p>&copy; 2019-2026 Trishool Builders.</p></div>
-  </div></footer>
-  <a href="https://wa.me/9779801130903" class="whatsapp-float" target="_blank" rel="noopener" aria-label="सम्पर्क us on ह्वाट्सएप"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.804-6.313-2.155l-.44-.348-3.166 1.061 1.061-3.166-.348-.44A9.958 9.958 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg></a>
+  </footer>
+
   <script src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/case.js"></script>
+  <script type="module" src="/src/js/pages.js"></script>
 </body>
 </html>

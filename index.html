@@ -8,24 +8,21 @@
   <link rel="canonical" href="https://trishoolbuilders.github.io/">
   <link rel="alternate" hreflang="en" href="https://trishoolbuilders.github.io/en/">
   <link rel="alternate" hreflang="ne" href="https://trishoolbuilders.github.io/ne/">
+  <link rel="icon" type="image/png" href="/images/web/favicon.png">
   <meta http-equiv="refresh" content="0;url=/en/">
   <style>
-    body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#F8F7F3;color:#06243A}
-    .choose{text-align:center;padding:2rem}
-    .choose h1{font-size:1.5rem;margin-bottom:1.5rem}
-    .choose a{display:inline-block;margin:0.5rem;padding:0.75rem 2rem;border-radius:8px;font-weight:600;text-decoration:none;transition:all 0.2s}
-    .choose .en{background:#06243A;color:#fff}
-    .choose .ne{background:#B68A4A;color:#fff}
-    .choose a:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+    @font-face { font-family: Anek; src: url('/src/fonts/anek-latin.woff2') format('woff2'); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; }
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 24px; text-align: center; font: 400 1.15rem/1.5 Anek, 'Noto Sans Devanagari', system-ui, sans-serif; color: #0f2738; background: #fff; }
+    p { margin: 0; }
+    img { width: min(240px, 60vw); height: auto; }
+    div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    a { padding: .55em 1.6em; border-radius: 8px; font-weight: 640; text-decoration: none; background: #06243a; color: #fff; }
+    a + a { background: #f0a01c; color: #06243a; }
   </style>
 </head>
 <body>
-  <div class="choose">
-    <h1>Trishool Builders</h1>
-    <p>Choose your language / भाषा छान्नुहोस्</p>
-    <br>
-    <a href="/en/" class="en">English</a>
-    <a href="/ne/" class="ne">नेपाली</a>
-  </div>
+  <img src="/images/web/logo.webp" width="372" height="264" alt="Trishool Builders">
+  <p>Choose your language<br>भाषा छान्नुहोस्</p>
+  <div><a href="/en/">English</a><a href="/ne/" lang="ne">नेपाली</a></div>
 </body>
 </html>
