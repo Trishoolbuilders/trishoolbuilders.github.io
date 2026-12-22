@@ -1,2 +1,13 @@
 *.zip
-.claude/
+# this repository is public: only the site's own build files are shared from .claude
+.claude/*
+!.claude/STYLE.md
+!.claude/build_home.py
+!.claude/build_pages.py
+!.claude/home.template.html
+!.claude/launch.json
+!.claude/planner.test.mjs
+!.claude/serve.py
+!.claude/view.html
+!.claude/pages/
+!.claude/parts/

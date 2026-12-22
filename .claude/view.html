@@ -1,0 +1,67 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#333;overflow:hidden}#r{display:flex;gap:10px;align-items:flex-start}iframe{border:0;transform-origin:0 0;position:absolute;top:0}</style><div id=r></div>
+<script>
+// view([[w,h,url],...]) puts several screen sizes side by side, scaled to fit
+window.view=async(list)=>{const r=document.getElementById('r');r.innerHTML='';const tw=list.reduce((a,l)=>a+l[0]*(innerHeight/l[1]),0)+10*list.length;const k=Math.min(1,innerWidth/tw);let x=0;window.F=[];
+ await Promise.all(list.map(([w,h,u])=>new Promise(res=>{const f=document.createElement('iframe');f.width=w;f.height=h;const s=innerHeight/h*k;f.style.transform=`scale(${s})`;f.style.left=x+'px';x+=w*s+10;f.onload=()=>res();f.src=u;r.append(f);F.push(f)})));
+ for(let i=0;i<80&&!F.every(f=>f.contentDocument.documentElement.matches('.is-ready,.no-3d'));i++)await new Promise(r=>setTimeout(r,100));
+ F.forEach(f=>f.contentDocument.documentElement.style.scrollBehavior='auto');return F.map(f=>f.contentDocument.documentElement.className)};
+window.at=async(t,ms=1500)=>{F.forEach(f=>{const w=f.contentWindow,ui=f.contentDocument.querySelector('.story__ui');w.scrollTo(0,typeof t==='string'?f.contentDocument.querySelector(t).getBoundingClientRect().top+w.scrollY-60:t*.8*ui.clientHeight)});await new Promise(r=>setTimeout(r,ms));return 1};
+</script>
+<script>
+// audit(lang, sizes): resize one frame through many sizes and list text or pictures that touch, overflow or are cut
+window.audit=async(lang,sizes,open)=>{const f=document.createElement('iframe');f.style.cssText='position:absolute;left:0;top:0;transform:scale(.3)';[f.width,f.height]=sizes[0];document.getElementById('r').append(f);
+ await new Promise(r=>{f.onload=r;f.src='/'+lang+'/'});const d=f.contentDocument,w=f.contentWindow;
+ for(let i=0;i<100&&!d.documentElement.matches('.is-ready,.no-3d');i++)await new Promise(r=>setTimeout(r,100));
+ if(open)d.querySelectorAll('details').forEach(e=>{e.removeAttribute('name');e.open=true});
+ const out=[];
+ for(const [W,H] of sizes){f.width=W;f.height=H;await new Promise(r=>setTimeout(r,120));
+  const bad=[],R=e=>e.getBoundingClientRect(),name=e=>(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:e.tagName)+':'+(e.textContent||e.alt||'').trim().slice(0,18);
+  if(d.documentElement.scrollWidth>d.documentElement.clientWidth)bad.push('sideways '+d.documentElement.scrollWidth);
+  const head=R(d.querySelector('.site-header')).height,ui=d.querySelector('.story__ui').clientHeight,hero=d.querySelector('.hero'),board=d.querySelector('.board');
+  const heroGap=ui-hero.offsetHeight-head,land=w.matchMedia('(min-aspect-ratio: 1/1) and (min-width: 540px)').matches,b=R(board),top=R(d.querySelector('.story__ui')).top;
+  const boardGap=land?R(d.querySelector('.story__stage')).right-b.right:b.top-top-head;
+  if(heroGap<90)bad.push('hero room '+heroGap);if(boardGap<(land?260:150))bad.push('board room '+Math.round(boardGap));
+  if(b.top-top<head+2||b.bottom-top>ui-2)bad.push('board outside '+Math.round(b.top-top)+'-'+Math.round(b.bottom-top)+' of '+ui);
+  const els=[...d.querySelectorAll('.site-header a,.site-header button,h1,h2,p,.btn,label,input:not([tabindex]),select,textarea,dt,dd,figcaption,.stages img,.room__frame,.work__grid img,.work__main span,.services b,.services li span,address>*,footer nav a,footer img,.finish button,.board__steps button,.view button,summary,details li,.case__photo,.case input,.case__slide span,.case li,.steps li,.planner legend,.planner label,.planner input,.planner output,.planner dt,.planner dd,.planner__drawing')].filter(e=>{const r=R(e);return r.width>1&&r.height>1&&e.checkVisibility()&&w.getComputedStyle(e).display!=='none'&&!e.closest('.mobile-nav')});
+  const group=e=>e.closest('.site-header')?'h':e.closest('.hero')?'hero':e.closest('.stages li')?[...e.closest('ol').children].indexOf(e.closest('li')):e.closest('.board')?'board':'page';
+  const boxes=els.map(e=>[e,R(e),group(e)]);
+  for(let i=0;i<boxes.length;i++){const [a,x,g]=boxes[i];
+   if(x.left<-1||x.right>d.documentElement.clientWidth+(a.closest('.site-header')&&a.tagName==='BUTTON'?0:1))bad.push('off screen '+name(a));
+   if(!a.matches('.room__frame')&&a.scrollWidth>a.clientWidth+1&&a.clientWidth&&!/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&w.getComputedStyle(a).display!=='inline')bad.push('cut '+name(a)+' '+a.scrollWidth+'>'+a.clientWidth);
+   for(let j=i+1;j<boxes.length;j++){const [c,y,k]=boxes[j];if(a.contains(c)||c.contains(a))continue;if(g!==k&&!(k==='board'&&typeof g==='number')&&!(g==='board'&&typeof k==='number'))continue;if(a.closest('.work__main')&&a.closest('.work__main')===c.closest('.work__main'))continue;
+    const ox=Math.min(x.right,y.right)-Math.max(x.left,y.left),oy=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(ox>1.5&&oy>1.5)bad.push('touch '+name(a)+' / '+name(c)+' '+Math.round(ox)+'x'+Math.round(oy))}}
+  out.push(`${lang} ${W}x${H} hero ${Math.round(heroGap)} board ${Math.round(boardGap)} h1 ${parseFloat(w.getComputedStyle(d.querySelector('h1')).fontSize).toFixed(0)} `+(bad.length?'BAD '+[...new Set(bad)].slice(0,8).join(' | '):'ok'))}
+ f.remove();return out};
+window.SIZES=[[320,568],[320,640],[360,640],[360,740],[375,667],[390,844],[412,915],[430,932],[540,720],[600,960],[768,1024],[820,1180],[1024,1366],[568,320],[667,375],[844,390],[932,430],[1024,600],[1024,768],[1180,820],[1280,720],[1366,768],[1920,1080],[2560,1440],[340,700],[479,800],[519,800],[520,800],[619,900],[620,900],[699,1000],[700,1000],[899,900],[900,900],[959,900],[960,900],[1199,800],[1200,800],[1339,800],[1340,800],[1536,730]];
+</script>
+<script>
+// plain(lang,w,h): the page as a device without WebGL sees it
+window.plain=async(list)=>{const r=document.getElementById('r');r.innerHTML='';window.F=[];let x=0;for(const [l,w,h] of list){const t=(await (await fetch('/'+l+'/')).text()).replace('<head>','<head><base href="'+location.origin+'/"><script>const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return /webgl/.test(k)?null:g.call(this,k,...a)}<\/script>');const f=document.createElement('iframe');f.width=w;f.height=h;const s=Math.min(innerHeight/h,(innerWidth-20)/list.length/w);f.style.cssText=`transform:scale(${s});left:${x}px`;x+=w*s+10;f.srcdoc=t;r.append(f);await new Promise(q=>f.onload=q);F.push(f)}await new Promise(q=>setTimeout(q,900));return F.map(f=>{const d=f.contentDocument.documentElement;d.style.scrollBehavior='auto';return [d.className,d.scrollWidth<=d.clientWidth,d.scrollHeight]})};
+</script>
+<script>
+// auditPages(paths,sizes,open): every inner page at many sizes; lists text, pictures or controls that touch, are cut or leave the screen
+window.auditPages=async(paths,sizes,open)=>{const out=[];await Promise.all(paths.map(async path=>{const f=document.createElement('iframe');f.style.cssText='position:absolute;left:0;top:0;transform:scale(.3)';[f.width,f.height]=sizes[0];document.getElementById('r').append(f);
+ await new Promise(r=>{f.onload=r;f.src=path});const d=f.contentDocument,w=f.contentWindow;await d.fonts.ready;d.querySelectorAll('img').forEach(i=>i.loading='eager');
+ if(open)d.querySelectorAll('details').forEach(e=>e.open=true);
+ const has=e=>/^(IMG|INPUT|SELECT|TEXTAREA|BUTTON|SVG)$/i.test(e.tagName)||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+ const all=[...d.body.querySelectorAll('*')].filter(e=>has(e)&&!e.closest('.mobile-nav,.trap,script,.viewer,option,svg *'));
+ const name=e=>(e.tagName+':'+(e.textContent||e.alt||e.name||'').trim().slice(0,20));
+ for(const [W,H] of sizes){f.width=W;f.height=H;await new Promise(r=>setTimeout(r,60));const bad=[],cw=d.documentElement.clientWidth;
+  if(d.documentElement.scrollWidth>cw)bad.push('sideways '+d.documentElement.scrollWidth);
+  const b=all.filter(e=>e.checkVisibility()).map(e=>[e,e.getBoundingClientRect(),!!e.closest('.site-header')]).filter(([e,r])=>r.width>2&&r.height>2);
+  for(let i=0;i<b.length;i++){const [a,x,g]=b[i];if(x.left<-1||x.right>cw+1&&!(g&&a.tagName==='BUTTON'))bad.push('off '+name(a));
+   if(a.scrollWidth>a.clientWidth+1&&a.clientWidth&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(a.tagName)&&w.getComputedStyle(a).display!=='inline')bad.push('cut '+name(a)+' '+a.scrollWidth+'>'+a.clientWidth);
+   for(let j=i+1;j<b.length;j++){const [c,y,k]=b[j];if(g!==k||a.contains(c)||c.contains(a)||(a.closest('.case__photo')&&c.closest('.case__photo')))continue;
+    const ox=Math.min(x.right,y.right)-Math.max(x.left,y.left),oy=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(ox>1.5&&oy>1.5&&!(a.closest('p,h1,h2,h3,li,b')===c.closest('p,h1,h2,h3,li,b')&&a.closest('p')))bad.push('touch '+name(a)+' / '+name(c)+' '+Math.round(ox)+'x'+Math.round(oy))}}
+  out.push(path+' '+W+'x'+H+(bad.length?' BAD '+[...new Set(bad)].slice(0,6).join(' | '):' ok'))}
+ const broken=[...d.images].filter(i=>i.getAttribute('src')&&i.complete&&!i.naturalWidth).map(i=>i.src);if(broken.length)out.push(path+' BAD pictures '+broken);f.remove()}));return out};
+window.PAGES=['about/','our-approach/','building-from-abroad/','projects/','projects/step-by-step-hakimchowk/','services/','services/construction/','services/design-and-planning/','services/renovation-and-interiors/','services/supervision-and-project-management/','services/repair-and-maintenance/','contact/'];
+</script>
+<script>
+// strip(path,W,H): the whole page at once, cut into columns that fill the window
+window.strip=async(path,W=1366,H=768)=>{const r=document.getElementById('r');r.innerHTML='';const mk=()=>{const f=document.createElement('iframe');f.width=W;f.height=H;f.src=path;return f};const load=async f=>{await new Promise(q=>f.onload=q);const d=f.contentDocument;d.querySelectorAll('img').forEach(i=>i.loading='eager');await d.fonts.ready;d.documentElement.style.scrollBehavior='auto';return d};
+ const a=mk();a.style.cssText='position:absolute;visibility:hidden';r.append(a);const d=await load(a);const full=d.documentElement.scrollHeight;a.remove();
+ let n=1;while((innerWidth/n/W)*full>innerHeight*n)n++;const s=(innerWidth-6*(n-1))/n/W,h=Math.ceil(innerHeight/s);
+ for(let i=0;i<n;i++){const box=document.createElement('div');box.style.cssText=`position:absolute;left:${i*(W*s+6)}px;top:0;width:${W*s}px;height:${innerHeight}px;overflow:hidden`;const f=mk();f.height=full;f.style.cssText=`transform:scale(${s});transform-origin:0 0;top:${-i*h*s}px;left:0;position:absolute;border:0`;box.append(f);r.append(box);const e=await load(f);const st=e.createElement('style');st.textContent=':root{--vh:1}.top{min-height:'+Math.min(H*.76,1000)+'px!important}.top img{max-height:'+(W>H?'none':H*.46+'px')+'!important}.site-header{position:absolute!important}';e.head.append(st)}
+ await new Promise(q=>setTimeout(q,500));return [full,n]};
+</script>

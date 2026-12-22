@@ -1,0 +1,89 @@
+<section class="planner" id="planner"
+  data-sqft="[[sq ft||वर्गफुट]]" data-sqm="m²" data-ropani="[[ropani||रोपनी]]" data-aana="[[aana||आना]]" data-kattha="[[kattha||कट्ठा]]" data-dhur="[[dhur||धुर]]"
+  data-greeting="[[Hello Trishool Builders, here is my house plan.||नमस्ते त्रिशूल बिल्डर्स, यो मेरो घरको योजना हो।]]"
+  data-land="[[Land||जग्गा]]" data-floors="[[Floors||तला]]" data-bedrooms="[[Bedrooms||सुत्ने कोठा]]"
+  data-covers="[[House covers||घरले ढाक्ने भाग]]" data-covers-of="[[% of the land||%]]"
+  data-whole="[[Whole house||पूरा घर]]" data-about="[[about||करिब]]" data-have="[[I have||मसँग छ]]">
+  <div class="wrap">
+    <div class="planner__head">
+      <h2>[[Plan your house in one minute||एक मिनेटमा घरको योजना बनाउनुहोस्]]</h2>
+      <p>[[Enter your land and see how much house fits on it. Then send the plan to us.||आफ्नो जग्गाको नाप हाल्नुहोस्, कति ठूलो घर अट्छ हेर्नुहोस्, अनि योजना हामीलाई पठाउनुहोस्।]]</p>
+    </div>
+
+    <div class="planner__controls">
+      <fieldset>
+        <legend>[[Where is the land?||जग्गा कहाँ हो?]]</legend>
+        <div class="planner__choices">
+          <label class="planner__check"><input type="radio" name="planner-place" value="ktm" checked><span>[[Kathmandu Valley||काठमाडौं उपत्यका]]</span></label>
+          <label class="planner__check"><input type="radio" name="planner-place" value="chitwan"><span>[[Chitwan||चितवन]]</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>[[Land size||जग्गाको नाप]]</legend>
+        <div class="planner__pair" data-place="ktm">
+          <div class="form-group"><label for="plan-ropani">[[Ropani||रोपनी]]</label><input type="number" id="plan-ropani" min="0" step="1" inputmode="decimal" value="0"></div>
+          <div class="form-group"><label for="plan-aana">[[Aana||आना]]</label><input type="number" id="plan-aana" min="0" step="0.25" inputmode="decimal" value="4"></div>
+        </div>
+        <div class="planner__pair" data-place="chitwan" hidden>
+          <div class="form-group"><label for="plan-kattha">[[Kattha||कट्ठा]]</label><input type="number" id="plan-kattha" min="0" step="1" inputmode="decimal" value="0"></div>
+          <div class="form-group"><label for="plan-dhur">[[Dhur||धुर]]</label><input type="number" id="plan-dhur" min="0" step="0.25" inputmode="decimal" value="10"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>[[Floors||तला]]</legend>
+        <div class="planner__seg">
+          <label><input type="radio" name="planner-floors" value="1"><span>1</span></label>
+          <label><input type="radio" name="planner-floors" value="1.5"><span>1½</span></label>
+          <label><input type="radio" name="planner-floors" value="2"><span>2</span></label>
+          <label><input type="radio" name="planner-floors" value="2.5" checked><span>2½</span></label>
+          <label><input type="radio" name="planner-floors" value="3"><span>3</span></label>
+          <label><input type="radio" name="planner-floors" value="3.5"><span>3½</span></label>
+          <label><input type="radio" name="planner-floors" value="4"><span>4</span></label>
+        </div>
+      </fieldset>
+
+      <div class="planner__share">
+        <div class="planner__line"><label for="plan-share">[[Share of the land the house covers||जग्गाको कति भागमा घर]]</label><output id="plan-share-out" for="plan-share">60%</output></div>
+        <input type="range" id="plan-share" min="30" max="80" step="5" value="60" aria-describedby="plan-share-note">
+        <p class="planner__note" id="plan-share-note">[[Your municipality sets the limit. We check it for your plot.||सीमा नगरपालिकाले तोक्छ। तपाईंको जग्गाका लागि हामी जाँच्छौं।]]</p>
+      </div>
+
+      <div class="planner__line">
+        <label for="plan-beds">[[Bedrooms||सुत्ने कोठा]]</label>
+        <div class="planner__stepper">
+          <button type="button" data-step="-1" aria-label="[[Fewer bedrooms||कम कोठा]]">−</button>
+          <output id="plan-beds">4</output>
+          <button type="button" data-step="1" aria-label="[[More bedrooms||बढी कोठा]]">+</button>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>[[What do you already have?||तपाईंसँग के-के छ?]]</legend>
+        <label class="planner__check"><input type="checkbox" name="planner-have"><span>[[Land ownership paper (lalpurja)||जग्गाधनी पुर्जा (लालपुर्जा)]]</span></label>
+        <label class="planner__check"><input type="checkbox" name="planner-have"><span>[[Survey map (napi naksa)||नापी नक्सा]]</span></label>
+        <label class="planner__check"><input type="checkbox" name="planner-have"><span>[[Photos of the land||जग्गाको फोटो]]</span></label>
+        <label class="planner__check"><input type="checkbox" name="planner-have"><span>[[A rough budget||अनुमानित बजेट]]</span></label>
+        <label class="planner__check"><input type="checkbox" name="planner-have"><span>[[Old drawings or plans||पुराना नक्सा वा योजना]]</span></label>
+        <p class="planner__note">[[It is fine if you have none of these yet.||अहिले केही नभए पनि हुन्छ।]]</p>
+      </fieldset>
+    </div>
+
+    <div class="planner__output">
+      <svg class="planner__drawing" id="plan-drawing" viewBox="0 0 400 350" aria-hidden="true"></svg>
+      <div class="planner__panel">
+        <div aria-live="polite">
+          <dl>
+            <div><dt>[[Your land||तपाईंको जग्गा]]</dt><dd id="plan-land">–</dd></div>
+            <div><dt>[[Ground floor||भुइँ तला]]</dt><dd id="plan-ground">–</dd></div>
+            <div class="planner__whole"><dt>[[Whole house||पूरा घर]]</dt><dd id="plan-whole">–</dd></div>
+            <div><dt>[[Open land left||बाँकी खुला जग्गा]]</dt><dd id="plan-open">–</dd></div>
+          </dl>
+        </div>
+        <p class="planner__note">[[This is a first estimate of size, not a design or a price.||यो आकारको पहिलो अनुमान हो, नक्सा वा मूल्य होइन।]]</p>
+        <a class="btn btn--mark" id="plan-send" target="_blank" rel="noopener" href="https://wa.me/9779801130903">@W[[Send this plan on WhatsApp||यो योजना ह्वाट्सएपमा पठाउनुहोस्]]</a>
+      </div>
+    </div>
+  </div>
+</section>

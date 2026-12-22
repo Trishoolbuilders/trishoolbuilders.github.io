@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "trishool-new", "runtimeExecutable": "python", "runtimeArgs": [".claude/serve.py", "8774"], "port": 8774 }
+  ]
+}
